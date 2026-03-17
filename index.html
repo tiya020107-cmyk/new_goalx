@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeX Goal Execution Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Electrolize&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Cosmic Background Elements -->
+    <div id="particle-container"></div>
+    <div class="cosmic-glow orb-1"></div>
+    <div class="cosmic-glow orb-2"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <span class="logo-text">GOALX</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <span class="icon">▣</span> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">◬</span> Goals
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚡</span> Tasks
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">▤</span> Analytics
+                </a>
+                <a href="rewards.html" class="nav-item">
+                    <span class="icon">★</span> Rewards
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="header-titles">
+                    <h1>Goal Execution Station</h1>
+                    <p class="subtitle">Directive: Maintain discipline. Execute objectives.</p>
+                </div>
+                <div class="discipline-tracker">
+                    <div class="tracker-info">
+                        <span class="tracker-label">Discipline Score</span>
+                        <span class="tracker-value neon-text-blue" id="score-text">78/100</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill glow-blue-bg" id="discipline-bar" style="width: 78%;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Grid Layout -->
+            <div class="dashboard-grid">
+                
+                <!-- Goals Section -->
+                <section class="glass-section goals-section">
+                    <header class="section-header">
+                        <h2>Active Objectives</h2>
+                        <button class="add-btn">+</button>
+                    </header>
+                    <div class="goals-list">
+                        <!-- Goal 1 -->
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <h3>ML PROJECTS</h3>
+                                <span class="priority high">Priority:MOST IMPORTANT </span>
+                            </div>
+                            <div class="goal-meta">
+                                <span class="deadline">Deadline: 2 HRS </span>
+                            </div>
+                            <div class="goal-progress-container">
+                                <div class="circular-progress" style="--prog: 65deg;">
+                                    <div class="inner-circle">65%</div>
+                                </div>
+                                <div class="goal-status">In Progress...</div>
+                            </div>
+                        </div>
+                        <!-- Goal 2 -->
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <h3>ROBOTICS</h3>
+                                <span class="priority medium">Priority: IMPORTANT </span>
+                            </div>
+                            <div class="goal-meta">
+                                <span class="deadline">Deadline: Daily Routine</span>
+                            </div>
+                            <div class="goal-progress-container">
+                                <div class="circular-progress" style="--prog: 30deg;">
+                                    <div class="inner-circle">30%</div>
+                                </div>
+                                <div class="goal-status">Initiating...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Companion Section -->
+                <section class="glass-section companion-section">
+                    <header class="section-header">
+                        <h2>Companion</h2>
+                        <span class="companion-level neon-text-purple" id="pet-level">Stage 1</span>
+                    </header>
+                    <div class="companion-display">
+                        <img src="assets/fox_stage1.png" alt="Cosmic Fox" id="pet-image" class="floating-pet">
+                        <div class="pet-glow-base"></div>
+                    </div>
+                    <div class="companion-actions">
+                        <button class="btn-primary feed-btn" id="feed-pet-btn">Feed (50 Points)</button>
+                    </div>
+                    <div class="pet-progress-container">
+                        <div class="pet-exp-text">
+                            <span>Evolution</span>
+                            <span><span id="pet-exp">0</span> / <span id="pet-next-level">500</span> EXP</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill glow-purple-bg" id="pet-exp-bar" style="width: 0%; background: var(--neon-purple); box-shadow: var(--glow-purple);"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Task Section -->
+                <section class="glass-section task-section">
+                    <header class="section-header">
+                        <h2>Daily Execution</h2>
+                    </header>
+                    <div class="task-list" id="task-list">
+                        <label class="task-item">
+                            <input type="checkbox" class="task-checkbox" data-points="5">
+                            <span class="custom-check"></span>
+                            <span class="task-content">Read 3 Research Papers</span>
+                        </label>
+                        <label class="task-item">
+                            <input type="checkbox" class="task-checkbox" data-points="10">
+                            <span class="custom-check"></span>
+                            <span class="task-content">Code Neural Network Module</span>
+                        </label>
+                        <label class="task-item">
+                            <input type="checkbox" class="task-checkbox" data-points="2">
+                            <span class="custom-check"></span>
+                            <span class="task-content">Format Data Logs</span>
+                        </label>
+                        <label class="task-item">
+                            <input type="checkbox" class="task-checkbox" data-points="8">
+                            <span class="custom-check"></span>
+                            <span class="task-content">Update System Protocols</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section class="glass-section analytics-section">
+                    <header class="section-header">
+                        <h2>Execution Metrics</h2>
+                    </header>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            <div class="bar-wrapper"><div class="bar" style="height: 40%;"></div><span>M</span></div>
+                            <div class="bar-wrapper"><div class="bar" style="height: 65%;"></div><span>T</span></div>
+                            <div class="bar-wrapper"><div class="bar" style="height: 85%;"></div><span>W</span></div>
+                            <div class="bar-wrapper"><div class="bar active-bar glow-blue-bg" style="height: 95%;"></div><span>T</span></div>
+                            <div class="bar-wrapper"><div class="bar" style="height: 50%;"></div><span>F</span></div>
+                            <div class="bar-wrapper"><div class="bar" style="height: 30%;"></div><span>S</span></div>
+                            <div class="bar-wrapper"><div class="bar" style="height: 45%;"></div><span>S</span></div>
+                        </div>
+                    </div>
+                    <div class="metric-summary">
+                        <div class="metric-box">
+                            <span class="metric-label">Efficiency</span>
+                            <span class="metric-value neon-text-purple">92%</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Streak</span>
+                            <span class="metric-value neon-text-blue">14 Days</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reward System Section Summary -->
+                <section class="glass-section rewards-section">
+                    <header class="section-header">
+                        <h2>Reward Vault</h2>
+                        <span class="energy-total">⚡ <span id="total-energy">420</span> POINTS </span>
+                    </header>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="rewards.html" class="btn-primary" style="text-decoration: none; display: inline-block;">Enter Vault</a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reward Modal -->
+    <div id="reward-modal" class="modal-overlay hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-glow"></div>
+            <h2 class="modal-title">Objective Completed</h2>
+            <div class="reward-animation-box">
+                <div class="energy-burst" id="energy-icon">⚡</div>
+            </div>
+            <p class="reward-msg">Discipline has been rewarded.</p>
+            <p class="reward-points">+<span id="earned-points" class="neon-text-blue">10</span> Energy Points</p>
+            <button id="close-modal" class="btn-primary">Acknowledge</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

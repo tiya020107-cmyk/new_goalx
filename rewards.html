@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward Vault - GOALX</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Electrolize&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Cosmic Background Elements -->
+    <div id="particle-container"></div>
+    <div class="cosmic-glow orb-1"></div>
+    <div class="cosmic-glow orb-2"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <span class="logo-text">GOALX</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="icon">▣</span> Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">◬</span> Goals
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚡</span> Tasks
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">▤</span> Analytics
+                </a>
+                <a href="rewards.html" class="nav-item active">
+                    <span class="icon">★</span> Rewards
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="header-titles">
+                    <h1>Reward Vault</h1>
+                    <p class="subtitle">Directive: Cash in your discipline for cosmic upgrades.</p>
+                </div>
+                <div class="discipline-tracker">
+                    <div class="tracker-info">
+                        <span class="tracker-label">Total Points</span>
+                        <span class="tracker-value neon-text-blue" id="vault-total-energy">0</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill glow-blue-bg" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Rewards Complete Grid Layout -->
+            <section class="glass-section full-rewards-grid">
+                <header class="section-header">
+                    <h2>Available Upgrades</h2>
+                    <span class="energy-total">⚡ <span id="total-energy">0</span> POINTS</span>
+                </header>
+                
+                <div class="reward-grid-large">
+                    <!-- Reward 1 -->
+                    <div class="reward-item unlocked">
+                        <div class="reward-icon glow-purple-box">🧠</div>
+                        <span class="reward-name">Focus Architect (50p)</span>
+                        <button class="btn-primary reward-btn" data-cost="50">Unlock</button>
+                    </div>
+                    <!-- Reward 2 -->
+                    <div class="reward-item unlocked">
+                        <div class="reward-icon glow-blue-box">🌌</div>
+                        <span class="reward-name">Cosmic Voyager (100p)</span>
+                        <button class="btn-primary reward-btn" data-cost="100">Unlock</button>
+                    </div>
+                    <!-- Reward 3 -->
+                    <div class="reward-item locked">
+                        <div class="reward-icon">🔒</div>
+                        <span class="reward-name">Master of Time (300p)</span>
+                        <button class="btn-primary reward-btn disabled" data-cost="300">Locked</button>
+                    </div>
+                    <!-- Reward 4 -->
+                    <div class="reward-item locked">
+                        <div class="reward-icon">🤖</div>
+                        <span class="reward-name">Cyborg Efficiency (500p)</span>
+                        <button class="btn-primary reward-btn disabled" data-cost="500">Locked</button>
+                    </div>
+                    <!-- Reward 5 -->
+                    <div class="reward-item locked">
+                        <div class="reward-icon">🛸</div>
+                        <span class="reward-name">Warp Drive (800p)</span>
+                        <button class="btn-primary reward-btn disabled" data-cost="800">Locked</button>
+                    </div>
+                    <!-- Reward 6 -->
+                    <div class="reward-item locked">
+                        <div class="reward-icon">🔮</div>
+                        <span class="reward-name">Omniscience (1000p)</span>
+                        <button class="btn-primary reward-btn disabled" data-cost="1000">Locked</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific logic for rewards.html
+        document.addEventListener('DOMContentLoaded', () => {
+            const vaultTotal = document.getElementById('vault-total-energy');
+            const rewardsTotal = document.getElementById('total-energy');
+            
+            // Sync initial state from localStorage managed by script.js
+            let currentEnergy = parseInt(localStorage.getItem('totalEnergy')) || 420;
+            if(vaultTotal) vaultTotal.innerText = currentEnergy;
+            if(rewardsTotal) rewardsTotal.innerText = currentEnergy;
+
+            // Purchase logic
+            const rewardBtns = document.querySelectorAll('.reward-btn');
+            rewardBtns.forEach(btn => {
+                if(!btn.classList.contains('disabled')){
+                    btn.addEventListener('click', (e) => {
+                        const cost = parseInt(e.target.dataset.cost);
+                        if(currentEnergy >= cost) {
+                            currentEnergy -= cost;
+                            localStorage.setItem('totalEnergy', currentEnergy);
+                            
+                            // update display
+                            vaultTotal.innerText = currentEnergy;
+                            rewardsTotal.innerText = currentEnergy;
+                            
+                            e.target.innerText = "Equipped";
+                            e.target.classList.add('disabled');
+                            e.target.style.background = "var(--neon-purple)";
+                            e.target.style.color = "white";
+                            
+                            alert("Upgrade acquired!");
+                            
+                            // Let the main script update the rest
+                            if(typeof updateDashboardUI === 'function') updateDashboardUI();
+                        } else {
+                            alert("Insufficient energy points!");
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
